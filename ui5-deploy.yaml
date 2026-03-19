@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: freighttcclog
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: HED
+          url: http://vhdexhedci.hec.duratex.com.br:44300
+          client: '210'
+        app:
+          name: ZTMCUSTOEXLOG
+          description: Custo Extra - Log
+          package: ZSAPIENS
+          transport: HEDK969082
+        exclude:
+          - /test/
